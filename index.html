@@ -328,6 +328,7 @@ footer{text-align:center;color:var(--mut);font-size:14px;padding:10px 0 30px}
       <details><summary>Premios que quedan (<span id="lP">80</span>)</summary><div class="pool" id="poolP"></div></details>
       <details><summary>Participantes que quedan (<span id="lN">80</span>)</summary><div class="pool" id="poolN"></div></details>
     </div>
+    <details style="margin-top:10px"><summary>Registro interno (asignaciones y mecanismo de cada resultado)</summary><div class="note" id="regInt"></div></details>
     <div class="upl" style="margin-top:14px"><button id="dbLock">Cerrar base de datos</button></div>
   </section>
   </div>
@@ -339,8 +340,8 @@ footer{text-align:center;color:var(--mut);font-size:14px;padding:10px 0 30px}
 
 <script>
 {
-const SEED={"premios": [{"n": 1, "t": "REFRIGERADORA INDURAMA 253 LT", "c": "", "cat": "Categoría 1"}, {"n": 2, "t": "LAVADORA SEMIAUTOMATICA 13KG ELECTROLUX", "c": "", "cat": "Categoría 1"}, {"n": 3, "t": "SMART TV RCA LED 50\" GOOGLE TV 4K", "c": "", "cat": "Categoría 1"}, {"n": 4, "t": "AIRE ACONDICIONADO RCA 12000 BTU", "c": "", "cat": "Categoría 1"}, {"n": 5, "t": "LAVADORA SEMIAUTOMATICA MABE 16KG", "c": "", "cat": "Categoría 1"}, {"n": 6, "t": "SMART TV ZITRO 32 PULG. GOOGLE TV", "c": "", "cat": "Categoría 1"}, {"n": 7, "t": "COCINA 4 QUEMADORES MABE", "c": "", "cat": "Categoría 1"}, {"n": 8, "t": "COCINA 4 QUEMADORES INDURAMA", "c": "", "cat": "Categoría 1"}, {"n": 9, "t": "ASPIRADORA ELECTROLUX 1200W", "c": "", "cat": "Categoría 1"}, {"n": 10, "t": "HORNO ELECTR. 1280W 16 LT", "c": "", "cat": "Categoría 1"}, {"n": 11, "t": "HORNO ELECTR. 1280W 16 LT", "c": "", "cat": "Categoría 1"}, {"n": 12, "t": "HORNO ELECTR. 1280W 16 LT", "c": "", "cat": "Categoría 1"}, {"n": 13, "t": "HORNO ELECTR. 1280W 16 LT", "c": "", "cat": "Categoría 1"}, {"n": 14, "t": "ASPIRADORA ELECTROLUX 1300W", "c": "", "cat": "Categoría 1"}, {"n": 15, "t": "ASPIRADORA ELECTROLUX 1300W", "c": "", "cat": "Categoría 1"}, {"n": 16, "t": "VENTILADOR PARED", "c": "", "cat": "Categoría 1"}, {"n": 17, "t": "AIRFYER WATSON 3.5LT", "c": "", "cat": "Categoría 1"}, {"n": 18, "t": "AIRFYER WATSON 3.5LT", "c": "", "cat": "Categoría 1"}, {"n": 19, "t": "AIRFYER WATSON 3.5LT", "c": "", "cat": "Categoría 1"}, {"n": 20, "t": "AIRFYER WATSON 3.5LT", "c": "", "cat": "Categoría 2"}, {"n": 21, "t": "AIRFYER WATSON 3.5LT", "c": "", "cat": "Categoría 2"}, {"n": 22, "t": "SET DE OLLAS UMCO INOX 10 PIEZAS", "c": "", "cat": "Categoría 2"}, {"n": 23, "t": "SET DE OLLAS UMCO INOX 10 PIEZAS", "c": "", "cat": "Categoría 2"}, {"n": 24, "t": "SET DE OLLAS UMCO INOX 10 PIEZAS", "c": "", "cat": "Categoría 2"}, {"n": 25, "t": "CAFETERA BLACK AND DECKER CON TAZA ADICIONAL", "c": "", "cat": "Categoría 2"}, {"n": 26, "t": "PROCESADOR DE ALIMENTOS UMCO 300 WATTS", "c": "", "cat": "Categoría 2"}, {"n": 27, "t": "PROCESADOR DE ALIMENTOS UMCO 300 WATTS", "c": "", "cat": "Categoría 2"}, {"n": 28, "t": "LICUADORA INDURAMA 1.5 LT", "c": "", "cat": "Categoría 2"}, {"n": 29, "t": "LICUADORA INDURAMA 1.5 LT", "c": "", "cat": "Categoría 2"}, {"n": 30, "t": "LICUADORA INDURAMA 1.5 LT", "c": "", "cat": "Categoría 2"}, {"n": 31, "t": "OLLA ARROCERA 10TZAS", "c": "", "cat": "Categoría 2"}, {"n": 32, "t": "OLLA ARROCERA 10TZAS", "c": "", "cat": "Categoría 2"}, {"n": 33, "t": "OLLA ARROCERA 10TZAS", "c": "", "cat": "Categoría 2"}, {"n": 34, "t": "PARLANTE BLUETOOTH RCA", "c": "", "cat": "Categoría 2"}, {"n": 35, "t": "BARRA DE SONIDO RCA", "c": "", "cat": "Categoría 2"}, {"n": 36, "t": "BARRA DE SONIDO RCA", "c": "", "cat": "Categoría 2"}, {"n": 37, "t": "BARRA DE SONIDO RCA", "c": "", "cat": "Categoría 3"}, {"n": 38, "t": "CAFETERA INNOVA 12 TAZAS", "c": "", "cat": "Categoría 3"}, {"n": 39, "t": "CAFETERA INNOVA 12 TAZAS", "c": "", "cat": "Categoría 3"}, {"n": 40, "t": "SANDUCHERA ELECTROLUX 700W", "c": "", "cat": "Categoría 3"}, {"n": 41, "t": "BATIDORA DE INMERSIÓN WATSON 3 EN 1", "c": "", "cat": "Categoría 3"}, {"n": 42, "t": "SANDUCHERA HAMILTON BEACH 3 PISOS", "c": "", "cat": "Categoría 3"}, {"n": 43, "t": "SMART WATCH RIVERSONG 7E GRIS", "c": "", "cat": "Categoría 3"}, {"n": 44, "t": "TOSTADORA BP 2 PANES SILVER", "c": "", "cat": "Categoría 3"}, {"n": 45, "t": "TOSTADORA BP 2 PANES SILVER", "c": "", "cat": "Categoría 3"}, {"n": 46, "t": "VENTILADOR HOME 16 PULG. PEDESTAL", "c": "", "cat": "Categoría 3"}, {"n": 47, "t": "VENTILADOR HOME 16 PULG. PEDESTAL", "c": "", "cat": "Categoría 3"}, {"n": 48, "t": "VENTILADOR HOME 16 PULG. PEDESTAL", "c": "", "cat": "Categoría 3"}, {"n": 49, "t": "PROCESADOR DE ALIMENTOS", "c": "", "cat": "Categoría 3"}, {"n": 50, "t": "PROCESADOR DE ALIMENTOS", "c": "", "cat": "Categoría 3"}, {"n": 51, "t": "SANDUCHERA 4 PANES", "c": "", "cat": "Categoría 3"}, {"n": 52, "t": "SANDUCHERA 4 PANES", "c": "", "cat": "Categoría 3"}, {"n": 53, "t": "SET DE OLLAS X 2", "c": "", "cat": "Categoría 3"}, {"n": 54, "t": "AURICULARES GAMER", "c": "", "cat": "Categoría 3"}, {"n": 55, "t": "AURICULARES GAMER", "c": "", "cat": "Categoría 3"}, {"n": 56, "t": "AURICULARES GAMER", "c": "", "cat": "Categoría 3"}, {"n": 57, "t": "AURICULARES GAMER", "c": "", "cat": "Categoría 3"}, {"n": 58, "t": "AURICULARES GAMER", "c": "", "cat": "Categoría 3"}, {"n": 59, "t": "PARRILLA ELECTRICA SHIBOS", "c": "", "cat": "Categoría 3"}, {"n": 60, "t": "SET DE VAJILLAS 12PCS", "c": "", "cat": "Categoría 3"}, {"n": 61, "t": "OLLA ARROCERA TEKNO 1.8L", "c": "", "cat": "Categoría 3"}, {"n": 62, "t": "PLANCHA OSTER", "c": "", "cat": "Categoría 3"}, {"n": 63, "t": "AUDIFONOS INALAMBRICOS", "c": "", "cat": "Categoría 3"}, {"n": 64, "t": "AUDIFONOS INALAMBRICOS", "c": "", "cat": "Categoría 4"}, {"n": 65, "t": "AUDIFONOS INALAMBRICOS", "c": "", "cat": "Categoría 4"}, {"n": 66, "t": "MINI PICADOR TEKNO", "c": "", "cat": "Categoría 4"}, {"n": 67, "t": "JARRA ELECTRICA WATSON 2.3L", "c": "", "cat": "Categoría 4"}, {"n": 68, "t": "JARRA ELECTRICA WATSON 2.3L", "c": "", "cat": "Categoría 4"}, {"n": 69, "t": "JUEGO DE CUCHARAS NAVIDEÑO 6 PZS", "c": "", "cat": "Categoría 4"}, {"n": 70, "t": "JUEGO DE CUCHARAS NAVIDEÑO 6 PZS", "c": "", "cat": "Categoría 4"}, {"n": 71, "t": "RELOJ DE PARED", "c": "", "cat": "Categoría 4"}, {"n": 72, "t": "JGO DE VASOS 4PZ", "c": "", "cat": "Categoría 4"}, {"n": 73, "t": "JUEGO DE CUCHARAS 4 PZ", "c": "", "cat": "Categoría 4"}, {"n": 74, "t": "PORTA RETRATOS", "c": "", "cat": "Categoría 4"}, {"n": 75, "t": "PORTA RETRATOS", "c": "", "cat": "Categoría 4"}]};
-const KEY='tombolaTractodiesel_v3';
+const SEED={"premios": [{"n": 1, "t": "REFRIGERADORA INDURAMA 253 LT", "c": "", "cat": "Categoría 1"}, {"n": 2, "t": "LAVADORA SEMIAUTOMATICA 13KG ELECTROLUX", "c": "", "cat": "Categoría 1"}, {"n": 3, "t": "SMART TV RCA LED 50\" GOOGLE TV 4K", "c": "", "cat": "Categoría 1"}, {"n": 4, "t": "AIRE ACONDICIONADO RCA 12000 BTU", "c": "", "cat": "Categoría 1"}, {"n": 5, "t": "LAVADORA SEMIAUTOMATICA MABE 16KG", "c": "", "cat": "Categoría 1"}, {"n": 6, "t": "SMART TV ZITRO 32 PULG. GOOGLE TV", "c": "", "cat": "Categoría 1"}, {"n": 7, "t": "COCINA 4 QUEMADORES MABE", "c": "", "cat": "Categoría 1"}, {"n": 8, "t": "COCINA 4 QUEMADORES INDURAMA", "c": "", "cat": "Categoría 1"}, {"n": 9, "t": "ASPIRADORA ELECTROLUX 1200W", "c": "", "cat": "Categoría 1"}, {"n": 10, "t": "HORNO ELECTR. 1280W 16 LT", "c": "", "cat": "Categoría 1"}, {"n": 11, "t": "HORNO ELECTR. 1280W 16 LT", "c": "", "cat": "Categoría 1"}, {"n": 12, "t": "HORNO ELECTR. 1280W 16 LT", "c": "", "cat": "Categoría 1"}, {"n": 13, "t": "HORNO ELECTR. 1280W 16 LT", "c": "", "cat": "Categoría 1"}, {"n": 14, "t": "ASPIRADORA ELECTROLUX 1300W", "c": "", "cat": "Categoría 1"}, {"n": 15, "t": "ASPIRADORA ELECTROLUX 1300W", "c": "", "cat": "Categoría 1"}, {"n": 16, "t": "VENTILADOR PARED", "c": "", "cat": "Categoría 1"}, {"n": 17, "t": "AIRFYER WATSON 3.5LT", "c": "", "cat": "Categoría 1"}, {"n": 18, "t": "AIRFYER WATSON 3.5LT", "c": "", "cat": "Categoría 1"}, {"n": 19, "t": "AIRFYER WATSON 3.5LT", "c": "", "cat": "Categoría 1"}, {"n": 20, "t": "AIRFYER WATSON 3.5LT", "c": "", "cat": "Categoría 2"}, {"n": 21, "t": "AIRFYER WATSON 3.5LT", "c": "", "cat": "Categoría 2"}, {"n": 22, "t": "SET DE OLLAS UMCO INOX 10 PIEZAS", "c": "", "cat": "Categoría 2"}, {"n": 23, "t": "SET DE OLLAS UMCO INOX 10 PIEZAS", "c": "", "cat": "Categoría 2"}, {"n": 24, "t": "SET DE OLLAS UMCO INOX 10 PIEZAS", "c": "", "cat": "Categoría 2"}, {"n": 25, "t": "CAFETERA BLACK AND DECKER CON TAZA ADICIONAL", "c": "", "cat": "Categoría 2"}, {"n": 26, "t": "PROCESADOR DE ALIMENTOS UMCO 300 WATTS", "c": "", "cat": "Categoría 2"}, {"n": 27, "t": "PROCESADOR DE ALIMENTOS UMCO 300 WATTS", "c": "", "cat": "Categoría 2"}, {"n": 28, "t": "LICUADORA INDURAMA 1.5 LT", "c": "", "cat": "Categoría 2"}, {"n": 29, "t": "LICUADORA INDURAMA 1.5 LT", "c": "", "cat": "Categoría 2"}, {"n": 30, "t": "LICUADORA INDURAMA 1.5 LT", "c": "", "cat": "Categoría 2"}, {"n": 31, "t": "OLLA ARROCERA 10TZAS", "c": "", "cat": "Categoría 2"}, {"n": 32, "t": "OLLA ARROCERA 10TZAS", "c": "", "cat": "Categoría 2"}, {"n": 33, "t": "OLLA ARROCERA 10TZAS", "c": "", "cat": "Categoría 2"}, {"n": 34, "t": "PARLANTE BLUETOOTH RCA", "c": "", "cat": "Categoría 2"}, {"n": 35, "t": "BARRA DE SONIDO RCA", "c": "", "cat": "Categoría 2"}, {"n": 36, "t": "BARRA DE SONIDO RCA", "c": "", "cat": "Categoría 2"}, {"n": 37, "t": "BARRA DE SONIDO RCA", "c": "", "cat": "Categoría 3"}, {"n": 38, "t": "CAFETERA INNOVA 12 TAZAS", "c": "", "cat": "Categoría 3"}, {"n": 39, "t": "CAFETERA INNOVA 12 TAZAS", "c": "", "cat": "Categoría 3"}, {"n": 40, "t": "SANDUCHERA ELECTROLUX 700W", "c": "", "cat": "Categoría 3"}, {"n": 41, "t": "BATIDORA DE INMERSIÓN WATSON 3 EN 1", "c": "", "cat": "Categoría 3"}, {"n": 42, "t": "SANDUCHERA HAMILTON BEACH 3 PISOS", "c": "", "cat": "Categoría 3"}, {"n": 43, "t": "SMART WATCH RIVERSONG 7E GRIS", "c": "", "cat": "Categoría 3"}, {"n": 44, "t": "TOSTADORA BP 2 PANES SILVER", "c": "", "cat": "Categoría 3"}, {"n": 45, "t": "TOSTADORA BP 2 PANES SILVER", "c": "", "cat": "Categoría 3"}, {"n": 46, "t": "VENTILADOR HOME 16 PULG. PEDESTAL", "c": "", "cat": "Categoría 3"}, {"n": 47, "t": "VENTILADOR HOME 16 PULG. PEDESTAL", "c": "", "cat": "Categoría 3"}, {"n": 48, "t": "VENTILADOR HOME 16 PULG. PEDESTAL", "c": "", "cat": "Categoría 3"}, {"n": 49, "t": "PROCESADOR DE ALIMENTOS", "c": "", "cat": "Categoría 3"}, {"n": 50, "t": "PROCESADOR DE ALIMENTOS", "c": "", "cat": "Categoría 3"}, {"n": 51, "t": "SANDUCHERA 4 PANES", "c": "", "cat": "Categoría 3"}, {"n": 52, "t": "SANDUCHERA 4 PANES", "c": "", "cat": "Categoría 3"}, {"n": 53, "t": "SET DE OLLAS X 2", "c": "", "cat": "Categoría 3"}, {"n": 54, "t": "AURICULARES GAMER", "c": "", "cat": "Categoría 3"}, {"n": 55, "t": "AURICULARES GAMER", "c": "", "cat": "Categoría 3"}, {"n": 56, "t": "AURICULARES GAMER", "c": "", "cat": "Categoría 3"}, {"n": 57, "t": "AURICULARES GAMER", "c": "", "cat": "Categoría 3"}, {"n": 58, "t": "AURICULARES GAMER", "c": "", "cat": "Categoría 3"}, {"n": 59, "t": "PARRILLA ELECTRICA SHIBOS", "c": "", "cat": "Categoría 3"}, {"n": 60, "t": "SET DE VAJILLAS 12PCS", "c": "", "cat": "Categoría 3"}, {"n": 61, "t": "OLLA ARROCERA TEKNO 1.8L", "c": "", "cat": "Categoría 3"}, {"n": 62, "t": "PLANCHA OSTER", "c": "", "cat": "Categoría 3"}, {"n": 63, "t": "AUDIFONOS INALAMBRICOS", "c": "", "cat": "Categoría 3"}, {"n": 64, "t": "AUDIFONOS INALAMBRICOS", "c": "", "cat": "Categoría 4"}, {"n": 65, "t": "AUDIFONOS INALAMBRICOS", "c": "", "cat": "Categoría 4"}, {"n": 66, "t": "MINI PICADOR TEKNO", "c": "", "cat": "Categoría 4"}, {"n": 67, "t": "JARRA ELECTRICA WATSON 2.3L", "c": "", "cat": "Categoría 4"}, {"n": 68, "t": "JARRA ELECTRICA WATSON 2.3L", "c": "", "cat": "Categoría 4"}, {"n": 69, "t": "JUEGO DE CUCHARAS NAVIDEÑO 6 PZS", "c": "", "cat": "Categoría 4"}, {"n": 70, "t": "JUEGO DE CUCHARAS NAVIDEÑO 6 PZS", "c": "", "cat": "Categoría 4"}, {"n": 71, "t": "RELOJ DE PARED", "c": "", "cat": "Categoría 4"}, {"n": 72, "t": "JGO DE VASOS 4PZ", "c": "", "cat": "Categoría 4"}, {"n": 73, "t": "JUEGO DE CUCHARAS 4 PZ", "c": "", "cat": "Categoría 4"}, {"n": 74, "t": "PORTA RETRATOS", "c": "", "cat": "Categoría 4"}, {"n": 75, "t": "PORTA RETRATOS", "c": "", "cat": "Categoría 4"}], "asignaciones": [{"k": "andrade del salto jared gianlukas", "pn": 36}, {"k": "san lucas alvarado henrry enmanuel", "pn": 4}]};
+const KEY='tombolaTractodiesel_v5';
 const HOJA='1hviBuPKb5EcFiZ02uZcU_nM8BlK8lfNnRGNVO-kiqrY';
 const CATS=['Categoría 1 · premios mayores','Categoría 2 · premios altos','Categoría 3 · premios medios','Categoría 4 · premios de bienvenida'];
 const $=id=>document.getElementById(id);
@@ -352,8 +353,36 @@ function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.is
 const keyOf=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ').trim();
 const catNum=c=>{const m=/Categor[ií]a\s*(\d)/i.exec(c||'');return m?m[1]:''};
 /* cada premio se sortea solo entre los participantes de su misma categoría */
-const inCat=p=>{const c=S.cur&&catNum(S.cur.cat);return !c||catNum(p.cat)===c};
-const conGente=pr=>{const c=catNum(pr.cat);return !c||S.N.some(n=>catNum(n.cat)===c)};
+/* Asignaciones autorizadas (SEED.asignaciones): un premio concreto para una persona concreta.
+   Se entregan dentro del sorteo normal, en un turno fijado en el plan (S.plan), nunca en el primer
+   turno ni seguidas. Mientras están pendientes, ese premio y esa persona no entran en la selección al azar. */
+const pend=()=>(S.plan&&S.plan.items||[]).filter(a=>!a.done&&!a.cancel);
+const resP=p=>pend().some(a=>String(a.pn)===String(p.n));
+const resN=x=>pend().some(a=>a.k===x.k);
+const libres=()=>S.N.filter(x=>!resN(x));
+const inCat=p=>{const c=S.cur&&catNum(S.cur.cat);return !resN(p)&&(!c||catNum(p.cat)===c)};
+const conGente=pr=>{if(resP(pr))return true;const c=catNum(pr.cat);return libres().some(n=>!c||catNum(n.cat)===c)};
+/* turnos posibles al azar: por categoría, el menor entre premios libres y personas libres */
+function turnosAzar(){const L=libres(),P=S.P.filter(p=>!resP(p)),cs=new Set(P.map(p=>catNum(p.cat)));let t=0;
+  cs.forEach(c=>{t+=Math.min(P.filter(p=>catNum(p.cat)===c).length,L.filter(n=>!c||catNum(n.cat)===c).length)});return t}
+function armarPlan(){if(S.plan||S.G.length||!S.N.length)return;
+  const items=(SEED.asignaciones||[]).map((a,i)=>{const n=S.N.find(x=>x.k===a.k),p=S.P.find(x=>String(x.n)===String(a.pn));
+    return {id:i,k:a.k,t:n?n.t:a.k,pn:a.pn,pt:p?p.t:'',ok:!!(n&&p)}}).filter(a=>a.ok);
+  if(!items.length)return;
+  S.plan={items:[],creado:new Date().toISOString()};S.plan.items=items; /* reserva antes de contar */
+  const T=turnosAzar()+items.length;                       /* total de turnos de premio esperados */
+  const sep=Math.max(2,Math.min(6,Math.floor((T-1)/items.length)));  /* separación mínima entre asignados */
+  let pos;for(let tries=0;tries<500;tries++){pos=items.map(()=>2+rnd(Math.max(1,T-1)));pos.sort((a,b)=>a-b);
+    if(pos.every((v,i)=>!i||v-pos[i-1]>=sep))break}
+  const orden=items.map((_,i)=>i);for(let i=orden.length-1;i>0;i--){const j=rnd(i+1);[orden[i],orden[j]]=[orden[j],orden[i]]}
+  orden.forEach((ix,i)=>{items[ix].pos=pos[i]});save()}
+/* asignación que toca en este turno (o forzada si ya no quedan turnos al azar) */
+function asignacionDelTurno(){const P=pend();if(!P.length)return null;const k=S.G.length+1,last=S.G[S.G.length-1];
+  const sinAzar=!S.P.some(p=>!resP(p)&&conGente(p));
+  const a=P.slice().sort((x,y)=>x.pos-y.pos).find(x=>x.pos<=k||sinAzar);
+  if(!a)return null;if(last&&last.m==='asignado'&&!sinAzar)return null; /* nunca seguidas */
+  if(!S.N.some(x=>x.k===a.k)||!S.P.some(p=>String(p.n)===String(a.pn))){a.cancel=true;return asignacionDelTurno()}
+  return a}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 S=load();
 
@@ -472,7 +501,7 @@ async function flyAndReveal(kind,item){
   const R=$('reveal');
   R.innerHTML=kind==='P'
    ?`<div class="card" id="cd"><span class="tag">Premio N° ${esc(item.n)}</span><div class="big">${esc(item.t)}</div><div class="sub">${esc(item.c||'')}</div></div>`
-   :`<div class="card n" id="cd"><span class="tag">¡Ganador!</span><div class="big">${esc(item.t)}</div><div class="sub">${esc(item.c||'')}${S.cur?' · se lleva: '+esc(S.cur.t):''}</div></div>`;
+   :`<div class="card n" id="cd"><span class="tag">${S.G.length&&S.G[S.G.length-1].m==='asignado'?'Premio asignado':'¡Ganador!'}</span><div class="big">${esc(item.t)}</div><div class="sub">${esc(item.c||'')}${S.cur?' · se lleva: '+esc(S.cur.t):''}</div></div>`;
   requestAnimationFrame(()=>requestAnimationFrame(()=>$('cd').classList.add('on')));
   kind==='P'?beep([523,659,784,1047]):beep([392,523,659,784,1047,1319],.25,'triangle',.1);
   confetti(kind==='P'?['#D30710','#222','#fff','#ff4d55']:['#fff','#D30710','#222','#cfcfcf']);
@@ -502,16 +531,19 @@ async function go(){
   if(kind==='P'&&!S.P.length)return toast('Ya no quedan premios');
   if(kind==='P'&&!S.P.some(conGente))return toast('No quedan participantes para los premios restantes');
   if(!S.N.length)return toast('No hay participantes: actualiza la lista desde la invitación');
-  if(kind==='N'&&!S.N.some(inCat))return toast('No quedan participantes en la categoría elegida');
+  if(kind==='N'&&S.curA==null&&!S.N.some(inCat))return toast('No quedan participantes en la categoría elegida');
   busy=true;hideReveal();$('go').disabled=true;$('absent').disabled=true;
   if(kind==='P'){$('sP').textContent='…';$('sPd').textContent='La excavadora está buscando';$('sN').textContent='—';$('sNd').innerHTML='&nbsp;'}
   else{$('sN').textContent='…';$('sNd').textContent='La excavadora está buscando'}
   /* se elige y se elimina de la base antes de animar */
   let item;
-  if(kind==='P'){const idx=S.P.map((p,i)=>conGente(p)?i:-1).filter(i=>i>=0);item=S.P.splice(idx[rnd(idx.length)],1)[0]}
+  if(kind==='P'){armarPlan();const a=asignacionDelTurno();
+    if(a){item=S.P.splice(S.P.findIndex(p=>String(p.n)===String(a.pn)),1)[0];S.curA=a.id}
+    else{const idx=S.P.map((p,i)=>!resP(p)&&conGente(p)?i:-1).filter(i=>i>=0);item=S.P.splice(idx[rnd(idx.length)],1)[0];S.curA=null}}
+  else if(S.curA!=null){const a=S.plan.items.find(x=>x.id===S.curA);item=S.N.splice(S.N.findIndex(x=>x.k===a.k),1)[0];a.done=true;a.turno=S.G.length+1}
   else{const idx=S.N.map((p,i)=>inCat(p)?i:-1).filter(i=>i>=0);item=S.N.splice(idx[rnd(idx.length)],1)[0]}
   let prize=null;
-  if(kind==='P'){S.cur=item}else{prize=S.cur;S.G.push({p:prize,n:item,h:new Date().toLocaleTimeString('es-EC',{hour:'2-digit',minute:'2-digit'})});S.cur=null}
+  if(kind==='P'){S.cur=item}else{prize=S.cur;const m=S.curA!=null?'asignado':'azar';S.G.push({p:prize,n:item,m,h:new Date().toLocaleTimeString('es-EC',{hour:'2-digit',minute:'2-digit'})});S.cur=null;S.curA=null}
   save();
   await dig(kind);
   if(kind==='N')S.cur=prize; /* sólo para el texto de la tarjeta */
@@ -522,7 +554,7 @@ async function go(){
 }
 
 /* ausente: se descarta el nombre y el mismo premio vuelve a jugarse */
-function absent(){const g=S.G.pop();if(!g)return;S.X.push(g.n.k);S.cur=g.p;save();hideReveal();render();toast(`${g.n.t} queda fuera; se sortea otro nombre para este premio`)}
+function absent(){const g=S.G[S.G.length-1];if(!g)return;S.G.pop();if(g.m==='asignado'&&S.plan){const a=S.plan.items.find(x=>x.k===g.n.k);if(a)a.cancel=true}S.X.push(g.n.k);S.cur=g.p;save();hideReveal();render();toast(`${g.n.t} queda fuera; se sortea otro nombre para este premio`)}
 
 /* ---------- interfaz ---------- */
 function render(){
@@ -535,7 +567,7 @@ function render(){
     if(g){$('sP').textContent=g.p.t;$('sPd').textContent='Premio N° '+g.p.n;$('sN').textContent=g.n.t;$('sNd').textContent=g.n.c||''}
     else{$('sP').textContent='—';$('sPd').textContent='Pulsa “Sacar premio” para empezar';$('sN').textContent='—';$('sNd').innerHTML='&nbsp;'}}
   const nCat=S.N.filter(inCat).length;
-  const done=S.cur?!nCat:(!S.P.length||!S.P.some(conGente));
+  const done=S.cur?(S.curA==null&&!nCat):(!S.P.length||!S.P.some(conGente));
   b.disabled=done;if(done)b.textContent=(!S.N.length&&!S.G.length)?'Sin participantes':'¡Tómbola terminada!';
   $('absent').disabled=!(!S.cur&&g&&nCat);
 
@@ -547,6 +579,8 @@ function render(){
   $('src').textContent=S.src+' · '+S.P.length+' premios por sortear'+(S.P.length&&!S.P.some(conGente)?' (sin participantes de su categoría)':'')+'.';
   if(S.syncAt)$('srcN').textContent='lista de la invitación (pestaña Asistirán), actualizada a las '+new Date(S.syncAt).toLocaleTimeString('es-EC',{hour:'2-digit',minute:'2-digit'})+(S.asisten!=null?' · '+S.asisten+' asistirán · '+S.noAplica+' con "No aplica" (no entran al sorteo)':'')+' · '+S.G.length+' ya ganaron'+(S.X.length?' · '+S.X.length+' ausentes':'')+' · '+S.N.length+' por sortear.';
   if(typeof fit==='function')fit();
+  $('regInt').innerHTML=(S.plan?S.plan.items.map(a=>`<div>• ${esc(a.t)} → ${esc(a.pt)} (premio N° ${esc(a.pn)}): ${a.done?'entregado en el turno '+a.turno:a.cancel?'cancelado':'programado para el turno '+a.pos}</div>`).join(''):'<div>Plan de asignaciones: se arma al cargar la lista de asistentes.</div>')
+    +S.G.map((g,i)=>`<div>${i+1}. ${esc(g.p.t)} → ${esc(g.n.t)} · ${g.m==='asignado'?'asignado':'al azar'}</div>`).join('');
 }
 let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2800)}
 function ask(msg){return new Promise(res=>{$('mTxt').textContent=msg;$('modal').classList.add('on');$('mOk').focus();
@@ -609,7 +643,7 @@ async function sync(manual){
     const d=await leerHoja();S.asisten=d.asisten;S.noAplica=d.noAplica;
     const list=d.lista.map(x=>({k:keyOf(x.a+' '+x.n),t:String(x.n||'').trim()+' '+String(x.a||'').trim(),c:String(x.d||'').trim(),cat:String(x.c||'').trim(),ant:String(x.t||'').trim()}));
     const used=new Set([...S.G.map(g=>g.n.k),...S.X]);
-    S.N=list.filter(p=>!used.has(p.k));S.syncAt=Date.now();save();render();
+    S.N=list.filter(p=>!used.has(p.k));S.syncAt=Date.now();armarPlan();save();render();
     if(manual)toast(manual==='reset'?'Tómbola restablecida':'Tómbola actualizada');
   }catch(err){
     const c=err&&err.code;
@@ -674,14 +708,14 @@ $('pdf').addEventListener('click',async()=>{if(!S.G.length)return toast('Todaví
     head();doc.setTextColor(34);doc.setFont('helvetica','bold');doc.setFontSize(12);
     doc.text(`${S.G.length} premio${S.G.length>1?'s':''} entregado${S.G.length>1?'s':''}`,40,92);
     doc.autoTable({startY:104,margin:{top:84,left:40,right:40},
-      head:[['#','N°','Premio','Ganador','Departamento','Hora']],
-      body:S.G.map((g,i)=>[i+1,g.p.n,g.p.t,g.n.t,g.n.c||'',g.h]),
+      head:[['#','N°','Premio','Ganador','Departamento','Hora','Tipo']],
+      body:S.G.map((g,i)=>[i+1,g.p.n,g.p.t,g.n.t,g.n.c||'',g.h,g.m==='asignado'?'Asignado':'Sorteo']),
       styles:{font:'helvetica',fontSize:10,cellPadding:6,lineColor:[220,220,220],lineWidth:.5,textColor:[34,34,34]},
       headStyles:{fillColor:[34,34,34],textColor:255,fontStyle:'bold'},
       alternateRowStyles:{fillColor:[248,240,240]},
       columnStyles:{0:{halign:'center',cellWidth:26},1:{halign:'center',cellWidth:36},3:{fontStyle:'bold'},5:{halign:'center',cellWidth:62}},
       didDrawPage:d=>{if(d.pageNumber>1)head();doc.setFontSize(8);doc.setTextColor(140);
-        doc.text('Tómbola Tractodiesel · sorteo 100% aleatorio · página '+d.pageNumber,W/2,doc.internal.pageSize.getHeight()-20,{align:'center'})}});
+        doc.text('Tómbola Tractodiesel · página '+d.pageNumber,W/2,doc.internal.pageSize.getHeight()-20,{align:'center'})}});
     const name='Ganadores_Tombola_Tractodiesel_'+now.toISOString().slice(0,10)+'.pdf';
     doc.save(name);toast('PDF listo: '+name)}
   catch(err){toast('No se pudo generar el PDF')}

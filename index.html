@@ -570,7 +570,7 @@ $('fP').addEventListener('change',e=>upload(e,'P'));
 
 $('go').addEventListener('click',go);
 $('absent').addEventListener('click',absent);
-$('reset').addEventListener('click',async()=>{if(await ask('Se borran los ganadores, vuelven todos los premios y se vuelve a cargar la lista completa de asistentes. ¿Reiniciar la tómbola?')){S=fresh();save();hideReveal();render();sync(true)}});
+$('reset').addEventListener('click',async()=>{if(await ask('Se borran los ganadores, vuelven todos los premios y se vuelve a cargar la lista completa de asistentes. ¿Reiniciar la tómbola?')){S=fresh();save();hideReveal();render();sync('reset')}});
 $('sync').addEventListener('click',()=>sync(true));
 
 /* ---------- participantes desde la hoja de la invitación (Google Sheets) ---------- */
@@ -600,11 +600,11 @@ async function sync(manual){
     const list=d.lista.map(x=>({k:keyOf(x.a+' '+x.n),t:String(x.n||'').trim()+' '+String(x.a||'').trim(),c:String(x.d||'').trim(),cat:String(x.c||'').trim(),ant:String(x.t||'').trim()}));
     const used=new Set([...S.G.map(g=>g.n.k),...S.X]);
     S.N=list.filter(p=>!used.has(p.k));S.syncAt=Date.now();save();render();
-    if(manual)toast(S.asisten+' asistentes · '+S.noAplica+' no aplican · '+S.N.length+' por sortear');
+    if(manual)toast(manual==='reset'?'Tómbola restablecida':'Tómbola actualizada');
   }catch(err){
     const c=err&&err.code;
     $('srcN').textContent=c==='sin_clave'?'sin conectar: abre la Base de datos con la clave y la lista se conecta sola.':c==='needs_reauth'?'hay que reconectar Google Sheets en Configuración → Conectores de claude.ai.':c==='server_not_connected'?'agrega el conector de Google Sheets en Configuración → Conectores de claude.ai.':(c==='not_in_manifest'||c==='approval_required')?'falta permitir el acceso a Google Sheets. Pulsa “Actualizar asistentes” y acepta el permiso.':'no se pudo leer la lista ('+(c||'sin internet')+'). Se reintenta sola cada minuto.';
-    if(manual||c==='sin_clave')toast(c==='sin_clave'?'Abre la Base de datos con la clave para conectar la lista de asistentes':'No se pudo actualizar la lista');
+    if(manual||c==='sin_clave')toast(c==='sin_clave'?'Tómbola sin conectar':'No se pudo actualizar la tómbola');
   }finally{b.disabled=false;b.textContent='Actualizar asistentes desde la invitación'}
 }
 (async()=>{try{mcp=await claude.use('mcp')}catch(e){mcp=null}sync(false);
